@@ -113,3 +113,5 @@ If you move the `mitra-core` folder, repeat step 3 from its new place. To uninst
    mitra run remind.mitra --world remind.json
    ```
 
+### Acknowledgements ###
+I utilized Claude to assist in scripting and generating code. All AI-generated code was manually audited, tested and validated by me.
