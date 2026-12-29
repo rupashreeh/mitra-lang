@@ -15,35 +15,29 @@ It comes with seven promises established as proofs in Lean.
 
 The proofs rely on each tool being labelled correctly.
 
-### Introduction ###
+## Programs
 
-A program is a list of declarations. There are seven  kinds of declarations :
+A program is a list of declarations. There are seven kinds of declarations:
 
-An ** agent **  has a name, a list of tools it may use, a lifecycle, and the steps it follows.
-A ** tool ** is something an agent can do, such as reading email or paying a bill. It says which data it accepts and how far its answers can be trusted.
-The ** model** line says which data the AI provider may see.
-A ** goal ** has a name, says what an agent should achieve, and gives the plan it must follow.
-A ** check **  is a yes or no rule that an answer must pass.
-A ** review ** is a rule a second agent uses to judge the first agent's answer, or its work on a goal.
-An ** audit ** lists promises about this program.
+- An **agent** has a name, a list of tools it may use, a lifecycle, and the steps it follows.
+- A **tool** is something an agent can do, such as reading email or paying a bill. It says which data it accepts and how far its answers can be trusted.
+- The **model** line says which data the AI provider may see.
+- A **goal** has a name, says what an agent should achieve, and gives the plan it must follow.
+- A **check** is a yes or no rule that an answer must pass.
+- A **review** is a rule a second agent uses to judge the first agent's answer, or its work on a goal.
+- An **audit** lists promises about this program. The compiler rejects the program if any of them is false.
 
-The compiler rejects the program if any of them is false.
+Every program starts with the agent named `main`.
 
-Every program starts with the agent named main.
+[SYNTAX.md](SYNTAX.md) defines every symbol and the rest of the language, [AUTOMATON.md](AUTOMATON.md) shows how agents run, and [TRANSITIONS.md](TRANSITIONS.md) gives the exact rule for every move.
 
-SYNTAX.md defines every symbol and the rest of the language, AUTOMATON.md shows how agents run, and TRANSITIONS.md gives the exact rule for every move.
+### Labels
 
 All data has labels.
 
-A ** untrusted ** means someone outside could have influenced it, like an email.
-A ** private ** means only the owner should see it, like a medical note.
-A ** clean ** means that the data is neither untrusted nor private. 
-
-Labels follow the data everywhere , through the AI, through messages, and through if decisions. Anything made from untrusted data is untrusted too.
-
-
-
-
+- **Untrusted** means someone outside could have influenced it, like an email.
+- **Private** means only the owner should see it, like a medical note.
+- **Clean** means that the data is neither untrusted nor private.
 
 
 ## Syntax ##
