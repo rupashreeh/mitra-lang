@@ -33,11 +33,24 @@ Every program starts with the agent named main.
 
 SYNTAX.md defines every symbol and the rest of the language, AUTOMATON.md shows how agents run, and TRANSITIONS.md gives the exact rule for every move.
 
+All data has labels.
+
+A ** untrusted ** means someone outside could have influenced it, like an email.
+A ** private ** means only the owner should see it, like a medical note.
+A ** clean ** means that the data is neither untrusted nor private. 
+
+Labels follow the data everywhere , through the AI, through messages, and through if decisions. Anything made from untrusted data is untrusted too.
+
+
+
+
+
+
 ## Syntax ##
 
 x is a variable, A an agent, t a tool, p a check, q a review, n a number, s a text, and * means zero or more.
 
-Each data has an associated label. 
+Each data has an associated label.  
 
 
 
