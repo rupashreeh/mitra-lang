@@ -29,7 +29,7 @@ A program is a list of declarations. There are seven kinds of declarations:
 
 Every program starts with the agent named `main`.
 
-[SYNTAX.md](SYNTAX.md) defines every symbol and the rest of the language, [AUTOMATON.md](AUTOMATON.md) shows how agents run, and [TRANSITIONS.md](TRANSITIONS.md) gives the exact rule for every move.
+[SYNTAX.md](SYNTAX.md) defines every symbol and the rest of the language, [AUTOMATON.md](AUTOMATON.md) shows how agents run, and [TRANSITIONS.md](TRANSITIONS.md) gives the exact rule for every move. [PROGRAMS.md](PROGRAMS.md) gives sample programs that you can run. 
 
 ### Labels
 
@@ -39,6 +39,7 @@ All data has labels.
 - **Private** means only the owner should see it, like a medical note.
 - **Clean** means that the data is neither untrusted nor private.
 
+Labels follow the data everywhere , through the AI, through messages, and through if decisions. Anything made from untrusted data is untrusted too.
 
 ## Syntax ##
 
