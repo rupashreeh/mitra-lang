@@ -41,11 +41,75 @@ All data has labels.
 
 Labels follow the data everywhere , through the AI, through messages, and through if decisions. Anything made from untrusted data is untrusted too.
 
-## Syntax ##
+## Getting started
 
-x is a variable, A an agent, t a tool, p a check, q a review, n a number, s a text, and * means zero or more.
+### Install Mitra
 
-Each data has an associated label.  
+You need a Mac or Linux computer. Windows isn't tested yet.
 
+1. **Install [Lean](https://lean-lang.org)**, which Mitra is built on. Then open a new terminal.
 
+   ```
+   curl https://elan.lean-lang.org/elan-init.sh -sSf | sh
+   ```
+
+2. **Download the source, unzip it and build it.** The first time also downloads the right version of Lean.
+
+   ```
+   unzip mitra-core.zip
+   cd mitra-core
+   lake build Mitra
+   ```
+
+3. **Turn on the `mitra` command**, from inside the `mitra-core` folder. On Linux, use `~/.bashrc` instead of `~/.zshrc`. Then open a new terminal.
+
+   ```
+   echo "export PATH=\"$PWD/bin:\$PATH\"" >> ~/.zshrc
+   ```
+
+4. **Check that it works**, from inside the `mitra-core` folder. It should print `accepted`.
+
+   ```
+   mitra check examples/bill.mitra
+   ```
+
+If you move the `mitra-core` folder, repeat step 3 from its new place. To uninstall Mitra, delete the folder and the line that step 3 added.
+
+### Write your first program
+
+1. **Write it.** Save this as `remind.mitra`. It is also in [examples](examples/remind.mitra).
+
+   ```
+   tool readNotes() -> Text   returns private
+   tool remind(Text)          accepts private
+
+   model accepts private
+
+   agent main() uses readNotes, remind {
+     let notes = use readNotes() else stop
+     let text = think[Text]("Write a one-line reminder", notes) cap 5 else stop
+     approve use remind(text)
+   }
+   ```
+
+2. **Build it.** This finds mistakes, writes the proof for your program, and has Lean check it.
+
+   ```
+   mitra build remind.mitra
+   ```
+
+3. **Rehearse it.** The tools and the AI are pretend for now. Save their answers as `remind.json`:
+
+   ```
+   {
+     "tools": { "readNotes": ["Iron tablet after lunch"] },
+     "model": ["Take your iron tablet after lunch."]
+   }
+   ```
+
+   Then run the program. Mitra asks you before the reminder is sent. Type `yes`, `no` or `stop`.
+
+   ```
+   mitra run remind.mitra --world remind.json
+   ```
 
