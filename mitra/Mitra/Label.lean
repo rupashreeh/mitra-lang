@@ -1,6 +1,7 @@
 /-
 Copyright (c) 2026 RUPASHREE RANGAIYENGAR. Released under the MIT license, as described in the file LICENSE.
 Authors: RUPASHREE RANGAIYENGAR
+
 -/
 namespace mitra
 
@@ -17,6 +18,7 @@ def secretonly : Label := { untrusted := false, secret := false }
 def both : Label := { untrusted := true, secret := true }
 
 
+def join (a b : Label) : Label 
 
 end Label
 
