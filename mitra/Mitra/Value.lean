@@ -11,6 +11,7 @@ inductive Ty where
   | unit | bool | num | text
   | pair (a b : Ty)
   | option (a : Ty)
+  | agent (msg : Ty) (accepts : Label)
 deriving Repr, DecidableEq
 
 -- v ::= () | true | false | n | s | (v, v) | none | some v
@@ -22,6 +23,7 @@ inductive Val where
   | pair (v w : Val)
   | none
   | some (v : Val)
+  | address (n : Nat)
 deriving Repr, DecidableEq
 
 -- Does this value have this type?
