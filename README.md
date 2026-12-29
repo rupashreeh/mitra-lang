@@ -15,11 +15,27 @@ It comes with seven promises established as proofs in Lean.
 
 The proofs rely on each tool being labelled correctly.
 
+### Introduction ###
+
+A program is a list of declarations. There are seven  kinds of declarations :
+
+An ** agent **  has a name, a list of tools it may use, a lifecycle, and the steps it follows.
+A ** tool ** is something an agent can do, such as reading email or paying a bill. It says which data it accepts and how far its answers can be trusted.
+The ** model** line says which data the AI provider may see.
+A ** goal ** has a name, says what an agent should achieve, and gives the plan it must follow.
+A ** check **  is a yes or no rule that an answer must pass.
+A ** review ** is a rule a second agent uses to judge the first agent's answer, or its work on a goal.
+An ** audit ** lists promises about this program.
+
+The compiler rejects the program if any of them is false.
+
+Every program starts with the agent named main.
+
+SYNTAX.md defines every symbol and the rest of the language, AUTOMATON.md shows how agents run, and TRANSITIONS.md gives the exact rule for every move.
+
 ## Syntax ##
 
 x is a variable, A an agent, t a tool, p a check, q a review, n a number, s a text, and * means zero or more.
-
-A program is a list of declarations. There are six kinds of declarations :
 
 Each data has an associated label. 
 
