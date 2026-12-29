@@ -18,8 +18,21 @@ def secretonly : Label := { untrusted := false, secret := false }
 def both : Label := { untrusted := true, secret := true }
 
 
-def join (a b : Label) : Label 
+def join (a b : Label) : Label :=
+{
+   untrusted := a.untrusted || b.untrusted
+   secret := a.secret || b.secret
+}
 
+def meet (a b : Label) : Label :=
+{
+   untrusted := a.untrusted && b.untrusted
+   secret := a.secret && b.secret
+}
+
+def allowed (a limit : Label) : Bool :=
+  (!a.untrusted || limit.untrusted) && (!a.secret || limit.secret)
+  
 end Label
 
 
