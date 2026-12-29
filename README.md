@@ -114,4 +114,4 @@ If you move the `mitra-core` folder, repeat step 3 from its new place. To uninst
    ```
 
 ### Acknowledgements ###
-I utilized Claude to assist in scripting and generating code. All AI-generated code was manually audited, tested and validated by me.
+I respect great programming and language ideas developed by my esteemed PL colleagues, and I have tried to acknowledge where each idea comes from, to the best of my ability. I utilized Claude to assist in scripting and generating code. All AI-generated code was manually audited, tested and validated by me.
