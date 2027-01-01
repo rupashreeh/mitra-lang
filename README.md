@@ -261,7 +261,7 @@ This is version 1.0, a first version. The seven promises are proved for every pr
 
 ## Acknowledgements
 
-I respect great programming and language ideas developed by my esteemed PL colleagues, and I have tried to acknowledge where each idea comes from, to the best of my ability, in [REFERENCES.md](REFERENCES.md). I worked with Claude, an AI model made by Anthropic, which wrote much of the Lean code and the proofs. All AI-generated code was manually audited, tested and validated by me.
+I respect great programming and language ideas developed by my esteemed PL colleagues, and I have tried to acknowledge where each idea comes from, to the best of my ability, in [REFERENCES.md](docs/REFERENCES.md). I worked with Claude, an AI model made by Anthropic, which wrote much of the Lean code and the proofs. All AI-generated code was manually audited, tested and validated by me.
 
 ## License
 
