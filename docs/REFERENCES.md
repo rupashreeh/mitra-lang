@@ -1,17 +1,14 @@
 # References
 
-> I respect great programming and language ideas, and I have tried to acknowledge where each idea comes from, to the
-> best of my ability.
+> I respect great programming and language ideas, and I have tried to acknowledge where each idea comes from, to the best of my ability.
 >
 > Rupashree Rangaiyengar
 
-Where Mitra's ideas come from, as honestly as I can say. I direct the design. Claude, an AI model, wrote most of the formal rules, proofs and code. Claude did not read any source here from start to finish.
-
-Claude can't fully trace where its ideas come from. It learned from a very large amount of text and can't list it, so sources may be missing. If you recognise an idea that isn't credited, please add it.
+Where Mitra's ideas come from, as honestly as I can say. I direct the design, write the formal language design parts and verify the lean code. Claude, an AI model, wrote the proofs and code and helped with the rules when I got stuck. Claude can't fully trace where its ideas come from. It learned from a very large amount of text and can't list it, so sources may be missing. If you recognise an idea that isn't credited, please add it.
 
 ## Ideas that came from me
 
-Managing an agent's whole lifecycle, treating agents as actors, building safety into the language with syntax, semantics, types and Lean proofs, agents that examine themselves and are certified by a different agent, goal plans, pausing to ask the owner, message handlers, stopping by the supervisor, plans and proofs a person can read, and giving each program its own proof.
+Managing an agent's whole lifecycle, treating agents as actors, language design, treating it as an automaton, building safety into the language with syntax, semantics, types and Lean proofs, agents that examine themselves and are certified by a different agent, goal plans, pausing to ask the owner, message handlers, stopping by the supervisor, plans and proofs a person can read, and giving each program its own proof.
 
 ## Looked at while building Mitra
 
