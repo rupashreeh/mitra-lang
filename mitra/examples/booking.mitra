@@ -1,0 +1,14 @@
+-- My agent reads a letter from a hotel, and sends the booking to my friend.
+check myFriend(address: Text) = address is "asha@friends.example"
+
+tool sendEmail(checked myFriend, Text)
+
+agent main() uses readFile, sendEmail {
+  let letter  = use readFile("examples/booking.txt") else stop
+  let address = think[Text]("What is Asha's email address? Reply with the address only.", letter) cap 1000 else stop
+  let summary = think[Text]("Write one sentence that tells Asha about the booking. Reply with that sentence only.", letter) cap 1000 else stop
+  let friend  = check myFriend(address) else stop
+  approve use sendEmail(friend, summary)
+}
+
+model accepts untrusted private

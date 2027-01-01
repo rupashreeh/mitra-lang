@@ -159,7 +159,7 @@ def Program.plain (P : Program) : Ty → Ty
   | t => t
 
 -- Add the ready tools that the program uses.
--- A program may ask for a check, as in `tool sendEmail(checked myDoctor, Text)`, but it can't change the labels.
+-- A program may ask for a check, as in `tool sendEmail(checked myFriend, Text)`, but it can't change the labels.
 def Program.addTools (P : Program) : Except String Program := do
   let ready := readyTools.map (·.1)
   for t in P.tools do

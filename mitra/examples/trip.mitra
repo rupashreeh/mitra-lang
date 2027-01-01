@@ -1,0 +1,6 @@
+-- The AI writes the steps. It may only read and save files.
+agent main() uses readFile, writeFile {
+  plan "Write one sentence about the booking in examples/booking.txt, and save it in examples/trip.txt" cap 15000
+}
+
+model accepts untrusted private
