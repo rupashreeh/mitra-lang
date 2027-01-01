@@ -265,3 +265,39 @@ I respect great programming and language ideas developed by my esteemed PL colle
 ## License
 
 Mitra is released under the [MIT license](LICENSE).
+
+## Gaps and work to do
+
+This is version 1.0, a first version. Don't trust Mitra with anything important yet.
+
+**What the proofs don't cover**
+
+- The seven promises are proved for every program that the checker accepts, but they rely on each tool being labelled correctly.
+- The lexer, the parser, the ready tools, the protection of secrets in `tools.config` and the loop that runs the agents are tested, but not proved.
+- Mitra can't tell if an answer is true, only that it passed the checks you wrote. If you approve a harmful action, it happens.
+- A review needs evidence of its own, but Mitra can't tell if that evidence really came from somewhere else.
+
+**What hasn't been tried**
+
+- `sendEmail` and `searchWeb` have only been tested with stand-ins, not with real accounts.
+- Of the AI connections, only Claude Code has been tried with a real AI. An API key, OpenAI and Ollama have not.
+- Mitra has only run small examples, and never on Windows.
+
+**Known limits**
+
+- With Claude Code, `cap` is close but not exact. `spent` counts the whole cap, not what the AI really used.
+- An agent has to ask you before it reads a second private file, even if nothing is wrong.
+- The checker names the agent and the handler with the mistake, but not the line.
+- Nothing limits how many messages can wait for an agent, and a supervisor that always restarts a failing helper never ends.
+
+**Work to do**
+
+- [ ] Try email and web search with real accounts
+- [ ] Run `mitra` from any folder
+- [ ] Approve an action from a web page or a phone, not only in the terminal
+- [ ] An audit: a report in plain language of what a program can and can't do
+- [ ] Show the line of every mistake
+- [ ] Limit how many messages can wait for an agent
+- [ ] Prove more: the parser, and the loop that runs the agents
+
+If you find a gap that isn't here, please open an issue.
