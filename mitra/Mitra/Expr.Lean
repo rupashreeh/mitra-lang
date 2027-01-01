@@ -20,8 +20,7 @@ inductive Expr where
   | second (a : Atom)                                -- second a
   | some (a : Atom)                                  -- some a
   | spawn (A : String) (a : Atom) (budget : Nat)     -- spawn A a budget n
-  | send (h : String)(message target : Atom)                     -- send a to a
-  | receive                                          -- receive
+  | send (h : String) (message target : Atom)        -- send h(a) to a
   | self                                             -- self: my own address
   | think (T : Ty) (a : Atom) (cap : Nat)            -- think[T] a cap n
   | use (t : String) (a : Atom)                      -- use t a

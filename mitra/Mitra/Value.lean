@@ -11,7 +11,7 @@ inductive Ty where
   | unit | bool | num | text
   | pair (a b : Ty)
   | option (a : Ty)
-  | agent (msg : Ty) (accepts : Label)
+  | agent (s: String)
 deriving Repr, DecidableEq
 
 -- v ::= () | true | false | n | s | (v, v) | none | some v

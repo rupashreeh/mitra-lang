@@ -8,4 +8,6 @@ import Mitra.Move
 import Mitra.Team
 import Mitra.TeamMove
 import Mitra.Run
-
+import Mitra.Lexer
+import Mitra.Parser
+import Mitra.Check

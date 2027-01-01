@@ -1,17 +1,22 @@
+/-
+Copyright (c) 2026 Rupashree Rangaiyengar. Released under the MIT license, as described in the file LICENSE.
+Authors: Rupashree Rangaiyengar
+Written with the help of Claude (Anthropic).
+-/
+-- Filling in a name. The first thing we need to run a program.
 import Mitra.Program
 
 namespace mitra
 
 -- a[d/x]: in `a`, put the data `d` where the name `x` is.
 def Atom.fill (x : String) (d : Data) : Atom → Atom
-  | .name y => if y = x then Atom.data d else Atom.name y
+  | .name y => if y = x then .data d else .name y
   | .data v => .data v
 
 -- e[d/x]: the same for a whole expression.
 def Expr.fill (x : String) (d : Data) : Expr → Expr
   | .atom a => .atom (a.fill x d)
   | .assign y e₁ e₂ => .assign y (e₁.fill x d) (if y = x then e₂ else e₂.fill x d)
-  | .receive => .receive
   | .ite a e₁ e₂ => .ite (a.fill x d) (e₁.fill x d) (e₂.fill x d)
   | .case a e₁ y e₂ => .case (a.fill x d) (e₁.fill x d) y (if y = x then e₂ else e₂.fill x d)
   | .pair a b => .pair (a.fill x d) (b.fill x d)
