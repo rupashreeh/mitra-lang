@@ -8,7 +8,7 @@ Where Mitra's ideas come from, as honestly as I can say. I direct the design, wr
 
 ## Ideas that came from me
 
-Managing an agent's whole lifecycle, treating agents as actors, language design, treating it as an automaton, building safety into the language with syntax, semantics, types and Lean proofs, agents that examine themselves and are certified by a different agent, goal plans, pausing to ask the owner, message handlers, stopping by the supervisor, plans and proofs a person can read, and giving each program its own proof.
+Managing an agent's whole lifecycle, treating agents as actors, language design, treating semantics as an automaton, building safety into the language with syntax, semantics, types and Lean proofs, agents that examine themselves and are certified by a different agent, goal plans, pausing to ask the owner, message handlers, stopping by the supervisor, plans and proofs a person can read, and giving each program its own proof.
 
 ## Looked at while building Mitra
 
