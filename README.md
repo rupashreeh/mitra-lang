@@ -1,23 +1,24 @@
-### MITRA ###
-Mitra is a programming language for AI agents. It was built with the idea that AI agents entire lifecycle needs to be managed from spawning to stopping and their remarkable similarity to actors. I am building Mitra because AI agents have routinely started reading our email, moving our money, building our tax forms, editing our photos and hearing about our health. We should not have to simply hope they behave. I want people to share something as personal as their medical information with confidence, knowing that no one but them can make their agent do something they did not intend. So Mitra makes safety part of the language itself, with promises that are mathematically proved and an audit that any person can read. Mitra means "friend" in Sanskrit, and that is what I want it to be: a language of agents, for agents and by a human
+# Mitra
 
-An AI agentic program written in Mitra can only do what its owner (programmer) allowed, even when the AI model is wrong or someone is trying to trick it. 
+Mitra is a programming language for AI agents. It was built with the idea that AI agents' entire lifecycle needs to be managed, from spawning to stopping, and on their remarkable similarity to actors. I am building Mitra because AI agents have routinely started reading our email, moving our money, building our tax forms, editing our photos and hearing about our health. We should not have to simply hope they behave. I want people to share something as personal as their medical information with confidence, knowing that no one but them can make their agent do something they did not intend. So Mitra makes safety part of the language itself, with promises that are mathematically proved and plans that any person can read before they run. Mitra means "friend" in Sanskrit, and that is what I want it to be: a language of agents, for agents and by a human.
 
-It comes with seven promises established as proofs in Lean.
+An AI agentic program written in Mitra can only do what its owner (programmer) allowed, even when the AI model is wrong or someone is trying to trick it.
 
-1) No hijacking : Untrusted data never triggers a protected action unless you approve that exact action.
-2) No leaking: Private data never reaches anyone you haven't allowed unless you approve that exact action.
-3) No extra powers: An agent and its helpers only ever use the tools you granted.
-4) No overspending: The whole team together never spends more than the budget you set.
-5) No getting stuck: Every agent has either finished or has a next step it can take.
-6) No unchecked answers: A tool that requires a check never receives an answer that failed it.
-7) No self-certifying: An answer only counts as verified after a different agent has checked it against the evidence.
+It comes with seven promises, established as proofs in Lean:
+
+1. **No hijacking:** Untrusted data never triggers a protected action unless you approve that exact action.
+2. **No leaking:** Private data never reaches anyone you haven't allowed unless you approve that exact action.
+3. **No extra powers:** An agent and its helpers only ever use the tools you granted.
+4. **No overspending:** The whole team together never spends more than the budget you set.
+5. **No getting stuck:** Every agent has either finished or has a next step it can take.
+6. **No unchecked answers:** A tool that requires a check never receives an answer that failed it.
+7. **No self-certifying:** An answer only counts as verified after a different agent has checked it against the evidence.
 
 The proofs rely on each tool being labelled correctly.
 
 ## Programs
 
-A program is a list of declarations. There are seven kinds of declarations:
+A program is a list of declarations. There are six kinds of declarations:
 
 - An **agent** has a name, a list of tools it may use, a lifecycle, and the steps it follows.
 - A **tool** is something an agent can do, such as reading email or paying a bill. It says which data it accepts and how far its answers can be trusted.
@@ -25,11 +26,8 @@ A program is a list of declarations. There are seven kinds of declarations:
 - A **goal** has a name, says what an agent should achieve, and gives the plan it must follow.
 - A **check** is a yes or no rule that an answer must pass.
 - A **review** is a rule a second agent uses to judge the first agent's answer, or its work on a goal.
-- An **audit** lists promises about this program. The compiler rejects the program if any of them is false.
 
-Every program starts with the agent named `main`.
-
-[SYNTAX.md](SYNTAX.md) defines every symbol and the rest of the language, [AUTOMATON.md](AUTOMATON.md) shows how agents run, and [TRANSITIONS.md](TRANSITIONS.md) gives the exact rule for every move. [PROGRAMS.md](PROGRAMS.md) gives sample programs that you can run. 
+Every program starts with the agent named `main`. Mitra checks the whole program before it runs, and refuses to start it if it breaks a rule.
 
 ### Labels
 
@@ -39,7 +37,76 @@ All data has labels.
 - **Private** means only the owner should see it, like a medical note.
 - **Clean** means that the data is neither untrusted nor private.
 
-Labels follow the data everywhere , through the AI, through messages, and through if decisions. Anything made from untrusted data is untrusted too.
+Labels follow the data everywhere: through the AI, through messages, and through `if` decisions. Anything made from untrusted data is untrusted too.
+
+### Syntax
+
+`...` means that there can be more of the same. A line that starts with `--` is a comment.
+
+```
+declaration
+  tool t(T, ...) -> T accepts L returns L
+  model accepts L
+  check p(x: T, ...) = c
+  review q of p(x: T, ...) = c
+  goal g = "what it is for" { step, ... }
+  agent A(x: T L) uses t, ... when L { s ...  on h(x: T L) { s ... } ... }
+
+T, a type
+  Unit   Bool   Number   Text   A   checked p   verified q   (T, T)   T?
+
+L, a label
+  clean   untrusted   private   untrusted private
+
+c, a condition
+  a > a   a < a   a is a   a contains a   c and c   c or c   not c   (c)
+
+s, a step of an agent
+  let x = e
+  let x = e else stop          if there is no answer, the agent gives up
+  if e { s ... } else { s ... }
+  stop                         end my own work
+  stop x                       stop my helper x
+  e
+
+e, something to do
+  think[T](e, ...) cap n       ask the AI, and spend at most n
+  use t(e, ...)                use a tool
+  approve use t(e, ...)        ask the owner first
+  spawn A(e) budget n          start a helper
+  send h(e) to x               send a message
+  check p(e, ...)              does it pass the check?
+  verify q(e, ...)             judge another agent's answer
+  commit g                     promise to follow the plan of goal g
+  reflect g                    the record of how the work on g went
+  x   self   "text"   5   true   false   none   some(e)   first(e)   second(e)
+
+step, a step in the plan of a goal
+  think   use t   approve use t   spawn A   send h
+```
+
+What you can leave out:
+
+- a tool's `->`, if it gives no answer
+- `accepts`, which then means `accepts clean`
+- `returns`, which then means `returns untrusted private`
+- an agent's input, `uses`, `when` and handlers
+- `else { ... }` after an `if`
+
+An agent works through its steps, and then waits for messages. `on h(...)` says what to do with one, and `sender` is whoever sent it. `on failed(x: A)` runs when a helper gives up.
+
+### Examples
+
+| Program | What it shows |
+|---|---|
+| [letter.mitra](examples/letter.mitra) | labels, a check and the owner's approval stop a trick in a letter |
+| [news.mitra](examples/news.mitra) | a program that isn't safe, so Mitra refuses it |
+| [price.mitra](examples/price.mitra) | an answer from the AI has to pass a check |
+| [review.mitra](examples/review.mitra) | a second agent verifies the first one's answer |
+| [share.mitra](examples/share.mitra) | an agent commits to the plan of a goal |
+| [work.mitra](examples/work.mitra) | a supervisor reviews the work on a goal |
+| [stop.mitra](examples/stop.mitra) | a supervisor stops its helper |
+| [retry.mitra](examples/retry.mitra) | a helper gives up, and its supervisor starts another |
 
 ## Getting started
 
@@ -47,71 +114,154 @@ Labels follow the data everywhere , through the AI, through messages, and throug
 
 You need a Mac or Linux computer. Windows isn't tested yet.
 
-1. **Install [Lean](https://lean-lang.org)**, which Mitra is built on. Then open a new terminal.
+1. Install [Lean](https://lean-lang.org/), which Mitra is built on. Then open a new terminal.
 
-   ```
-   curl https://elan.lean-lang.org/elan-init.sh -sSf | sh
-   ```
+```
+curl https://elan.lean-lang.org/elan-init.sh -sSf | sh
+```
 
-2. **Download the source, unzip it and build it.** The first time also downloads the right version of Lean.
+2. Download Mitra and build it. The first time also downloads the right version of Lean.
 
-   ```
-   unzip mitra-core.zip
-   cd mitra-core
-   lake build Mitra
-   ```
+```
+git clone https://github.com/rupashreeh/mitra-lang.git
+cd mitra-lang
+lake build
+```
 
-3. **Turn on the `mitra` command**, from inside the `mitra-core` folder. On Linux, use `~/.bashrc` instead of `~/.zshrc`. Then open a new terminal.
+3. Turn on the `mitra` command, from inside the `mitra-lang` folder. On Linux, use `~/.bashrc` instead of `~/.zshrc`. Then open a new terminal and go back to the folder.
 
-   ```
-   echo "export PATH=\"$PWD/bin:\$PATH\"" >> ~/.zshrc
-   ```
+```
+echo "export PATH=\"$PWD/.lake/build/bin:\$PATH\"" >> ~/.zshrc
+```
 
-4. **Check that it works**, from inside the `mitra-core` folder. It should print `accepted`.
+4. Check that it works. It should print its three commands.
 
-   ```
-   mitra check examples/bill.mitra
-   ```
+```
+mitra
+```
 
-If you move the `mitra-core` folder, repeat step 3 from its new place. To uninstall Mitra, delete the folder and the line that step 3 added.
+For now, run `mitra` from inside the `mitra-lang` folder. To uninstall Mitra, delete the folder and the line that step 3 added.
+
+### The commands
+
+| Command | What it does |
+|---|---|
+| `mitra run FILE BUDGET` | checks the program, and runs it. The budget is in tokens, and a program that never asks the AI doesn't need one |
+| `mitra plan FILE` | lets the AI write the steps, checks them, and saves them for you to read. Nothing runs |
+| `mitra prove FILE` | writes the proof that your program keeps its seven promises, for Lean to check |
 
 ### Write your first program
 
-1. **Write it.** Save this as `remind.mitra`. It is also in [examples](examples/remind.mitra).
+1. Write it. This is [examples/remind.mitra](examples/remind.mitra):
 
-   ```
-   tool readNotes() -> Text   returns private
-   tool remind(Text)          accepts private
+```
+-- Writes a one-line reminder from your private notes, and asks you before it is saved.
+agent main() uses readFile, writeFile {
+  let notes = use readFile("examples/notes.txt") else stop
+  let text = think[Text]("Write a one-line reminder. Reply with the reminder only.", notes) cap 1000 else stop
+  approve use writeFile("examples/reminder.txt", text)
+}
 
-   model accepts private
+model accepts untrusted private
+```
 
-   agent main() uses readNotes, remind {
-     let notes = use readNotes() else stop
-     let text = think[Text]("Write a one-line reminder", notes) cap 5 else stop
-     approve use remind(text)
-   }
-   ```
+`examples/notes.txt` holds one line: `Iron tablet after lunch`.
 
-2. **Build it.** This finds mistakes, writes the proof for your program, and has Lean check it.
+2. Run it, with a budget of 1000 tokens. Mitra checks it first, and refuses to start if it isn't safe.
 
-   ```
-   mitra build remind.mitra
-   ```
+```
+mitra run examples/remind.mitra 1000
+```
 
-3. **Rehearse it.** The tools and the AI are pretend for now. Save their answers as `remind.json`:
+Until you connect an AI, **you** play the AI: type `Take your iron tablet after lunch.` Mitra then asks you before it saves the reminder. Type `yes` or `no`, or `stop!` to stop everything.
 
-   ```
-   {
-     "tools": { "readNotes": ["Iron tablet after lunch"] },
-     "model": ["Take your iron tablet after lunch."]
-   }
-   ```
+3. Prove it. Mitra writes the proof for your program, and Lean checks it.
 
-   Then run the program. Mitra asks you before the reminder is sent. Type `yes`, `no` or `stop`.
+```
+mitra prove examples/remind.mitra
+lake env lean examples/remind.proof.lean
+```
 
-   ```
-   mitra run remind.mitra --world remind.json
-   ```
+It should print one line, with the three standard axioms of Lean.
 
-### Acknowledgements ###
-I respect great programming and language ideas developed by my esteemed PL colleagues, and I have tried to acknowledge where each idea comes from, to the best of my ability. I utilized Claude to assist in scripting and generating code. All AI-generated code was manually audited, tested and validated by me.
+### Connect an AI
+
+Copy the example file. Then open `mitra.config`, and remove the `--` in front of the lines of the AI you have.
+
+```
+cp mitra.config.example mitra.config
+```
+
+If your AI needs a key, the file holds only the name of a variable, and you set the key itself in the terminal. The file explains how.
+
+### Let the AI write the plan
+
+You can say what you want done, and let the AI write the steps. You still decide which tools it may use. This is [examples/tidy.mitra](examples/tidy.mitra):
+
+```
+-- The AI writes the steps. The programmer says what it may use.
+agent main() uses readPublicFile, writeFile {
+  plan "Shorten the news in examples/news.txt to five words, and save it in examples/short.txt" cap 15000
+}
+
+model accepts untrusted
+```
+
+1. Ask for the plan. This needs a connected AI.
+
+```
+mitra plan examples/tidy.mitra
+```
+
+Mitra checks the steps that the AI wrote. If they break a rule, the AI gets two more tries. A plan that passes is shown to you and saved as `examples/tidy.plan.mitra`. Nothing has run yet.
+
+2. Read the plan. It is an ordinary Mitra program, so you can change it, and you can prove it too.
+
+```
+mitra prove examples/tidy.plan.mitra
+lake env lean examples/tidy.plan.proof.lean
+```
+
+3. Run it when you're happy with it.
+
+```
+mitra run examples/tidy.plan.mitra 3000
+```
+
+### Connect your calendar, email and web search
+
+These tools don't use AI. Copy the example file:
+
+```
+cp tools.config.example tools.config
+```
+
+> **Warning:** `tools.config` holds your real passwords and keys. Keep it on your computer. Never share it, paste it in a chat, or put it on GitHub. Mitra refuses to read its secrets into a program or send them to an AI, but anyone who has the file can use them.
+
+Open `tools.config`, remove the `--` in front of the lines of the tool you want, and put your own values where it says `YOUR-...`. The file says where to find each one.
+
+| Tool | What it does | What you need |
+|---|---|---|
+| `readCalendar()` | reads your Google Calendar, and can't change it | your calendar's secret address |
+| `sendEmail(address, message)` | sends one email | a Gmail address and an app password |
+| `searchWeb(words)` | gives the first five results | a key for Brave or SerpApi, or your own SearXNG |
+
+`readFile`, `readPublicFile`, `writeFile` and `fetchPage` need no setup.
+
+To try your calendar, run [examples/agenda.mitra](examples/agenda.mitra). It shows your events, and asks before it emails them. Type `no`, unless you have put your own address in the program and set up email.
+
+```
+mitra run examples/agenda.mitra
+```
+
+## Where it stands
+
+This is version 1.0, a first version. The seven promises are proved for every program that the checker accepts. The lexer, the parser, the ready tools and the loop that runs the agents are tested, but not proved. Don't use Mitra with real medical data yet!
+
+## Acknowledgements
+
+I respect great programming and language ideas developed by my esteemed PL colleagues, and I have tried to acknowledge where each idea comes from, to the best of my ability, in [REFERENCES.md](REFERENCES.md). I worked with Claude, an AI model made by Anthropic, which wrote much of the Lean code and the proofs. All AI-generated code was manually audited, tested and validated by me.
+
+## License
+
+Mitra is released under the [MIT license](LICENSE).
