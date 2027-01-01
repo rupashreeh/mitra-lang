@@ -18,6 +18,9 @@ It comes with seven promises, established as proofs in Lean:
 
 The proofs rely on each tool being labelled correctly.
 
+## Inspiration
+Very little in Mitra is new by itself, and I am grateful to the languages that came before it. Its agents work much like processes in Erlang: they share nothing, they only send each other messages, and each one has a supervisor. That goes back to the actor model of 1973. Its labels for private and untrusted data follow languages like Jif, which checked where information could flow long before there were AI agents. Asking an AI for an answer of a certain type is something BAML does too, and spending limits are also in Nudge. The syntax will look familiar if you know Swift or Rust. What I enjoyed was bringing these ideas together in one small language. The README links to everything I learned from.
+
 ## Programs
 
 A program is a list of declarations. There are six kinds of declarations:
