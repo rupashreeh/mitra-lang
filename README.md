@@ -134,51 +134,134 @@ lake build
 echo "export PATH=\"$PWD/.lake/build/bin:\$PATH\"" >> ~/.zshrc
 ```
 
-4. **Check that it works**, from inside the `mitra-core` folder. It should print `accepted`.
+4. Check that it works. It should print its three commands.
 
-   ```
-   mitra check examples/bill.mitra
-   ```
+```
+mitra
+```
 
-If you move the `mitra-core` folder, repeat step 3 from its new place. To uninstall Mitra, delete the folder and the line that step 3 added.
+For now, run `mitra` from inside the `mitra-lang` folder. To uninstall Mitra, delete the folder and the line that step 3 added.
+
+### The commands
+
+| Command | What it does |
+|---|---|
+| `mitra run FILE BUDGET` | checks the program, and runs it. The budget is in tokens, and a program that never asks the AI doesn't need one |
+| `mitra plan FILE` | lets the AI write the steps, checks them, and saves them for you to read. Nothing runs |
+| `mitra prove FILE` | writes the proof that your program keeps its seven promises, for Lean to check |
 
 ### Write your first program
 
-1. **Write it.** Save this as `remind.mitra`. It is also in [examples](examples/remind.mitra).
+1. Write it. This is [examples/remind.mitra](examples/remind.mitra):
 
-   ```
-   tool readNotes() -> Text   returns private
-   tool remind(Text)          accepts private
+```
+-- Writes a one-line reminder from your private notes, and asks you before it is saved.
+agent main() uses readFile, writeFile {
+  let notes = use readFile("examples/notes.txt") else stop
+  let text = think[Text]("Write a one-line reminder. Reply with the reminder only.", notes) cap 1000 else stop
+  approve use writeFile("examples/reminder.txt", text)
+}
 
-   model accepts private
+model accepts untrusted private
+```
 
-   agent main() uses readNotes, remind {
-     let notes = use readNotes() else stop
-     let text = think[Text]("Write a one-line reminder", notes) cap 5 else stop
-     approve use remind(text)
-   }
-   ```
+`examples/notes.txt` holds one line: `Iron tablet after lunch`.
 
-2. **Build it.** This finds mistakes, writes the proof for your program, and has Lean check it.
+2. Run it, with a budget of 1000 tokens. Mitra checks it first, and refuses to start if it isn't safe.
 
-   ```
-   mitra build remind.mitra
-   ```
+```
+mitra run examples/remind.mitra 1000
+```
 
-3. **Rehearse it.** The tools and the AI are pretend for now. Save their answers as `remind.json`:
+Until you connect an AI, **you** play the AI: type `Take your iron tablet after lunch.` Mitra then asks you before it saves the reminder. Type `yes` or `no`, or `stop!` to stop everything.
 
-   ```
-   {
-     "tools": { "readNotes": ["Iron tablet after lunch"] },
-     "model": ["Take your iron tablet after lunch."]
-   }
-   ```
+3. Prove it. Mitra writes the proof for your program, and Lean checks it.
 
-   Then run the program. Mitra asks you before the reminder is sent. Type `yes`, `no` or `stop`.
+```
+mitra prove examples/remind.mitra
+lake env lean examples/remind.proof.lean
+```
 
-   ```
-   mitra run remind.mitra --world remind.json
-   ```
+It should print one line, with the three standard axioms of Lean.
 
-### Acknowledgements ###
-I respect great programming and language ideas developed by my esteemed PL colleagues, and I have tried to acknowledge where each idea comes from, to the best of my ability. I utilized Claude to assist in scripting and generating code. All AI-generated code was manually audited, tested and validated by me.
+### Connect an AI
+
+Copy the example file. Then open `mitra.config`, and remove the `--` in front of the lines of the AI you have.
+
+```
+cp mitra.config.example mitra.config
+```
+
+If your AI needs a key, the file holds only the name of a variable, and you set the key itself in the terminal. The file explains how.
+
+### Let the AI write the plan
+
+You can say what you want done, and let the AI write the steps. You still decide which tools it may use. This is [examples/tidy.mitra](examples/tidy.mitra):
+
+```
+-- The AI writes the steps. The programmer says what it may use.
+agent main() uses readPublicFile, writeFile {
+  plan "Shorten the news in examples/news.txt to five words, and save it in examples/short.txt" cap 15000
+}
+
+model accepts untrusted
+```
+
+1. Ask for the plan. This needs a connected AI.
+
+```
+mitra plan examples/tidy.mitra
+```
+
+Mitra checks the steps that the AI wrote. If they break a rule, the AI gets two more tries. A plan that passes is shown to you and saved as `examples/tidy.plan.mitra`. Nothing has run yet.
+
+2. Read the plan. It is an ordinary Mitra program, so you can change it, and you can prove it too.
+
+```
+mitra prove examples/tidy.plan.mitra
+lake env lean examples/tidy.plan.proof.lean
+```
+
+3. Run it when you're happy with it.
+
+```
+mitra run examples/tidy.plan.mitra 3000
+```
+
+### Connect your calendar, email and web search
+
+These tools don't use AI. Copy the example file:
+
+```
+cp tools.config.example tools.config
+```
+
+> **Warning:** `tools.config` holds your real passwords and keys. Keep it on your computer. Never share it, paste it in a chat, or put it on GitHub. Mitra refuses to read its secrets into a program or send them to an AI, but anyone who has the file can use them.
+
+Open `tools.config`, remove the `--` in front of the lines of the tool you want, and put your own values where it says `YOUR-...`. The file says where to find each one.
+
+| Tool | What it does | What you need |
+|---|---|---|
+| `readCalendar()` | reads your Google Calendar, and can't change it | your calendar's secret address |
+| `sendEmail(address, message)` | sends one email | a Gmail address and an app password |
+| `searchWeb(words)` | gives the first five results | a key for Brave or SerpApi, or your own SearXNG |
+
+`readFile`, `readPublicFile`, `writeFile` and `fetchPage` need no setup.
+
+To try your calendar, run [examples/agenda.mitra](examples/agenda.mitra). It shows your events, and asks before it emails them. Type `no`, unless you have put your own address in the program and set up email.
+
+```
+mitra run examples/agenda.mitra
+```
+
+## Where it stands
+
+This is version 1.0, a first version. The seven promises are proved for every program that the checker accepts. The lexer, the parser, the ready tools and the loop that runs the agents are tested, but not proved. Don't use Mitra with real medical records yet.
+
+## Acknowledgements
+
+I respect great programming and language ideas developed by my esteemed PL colleagues, and I have tried to acknowledge where each idea comes from, to the best of my ability, in [REFERENCES.md](REFERENCES.md). I worked with Claude, an AI model made by Anthropic, which wrote much of the Lean code and the proofs. All AI-generated code was manually audited, tested and validated by me.
+
+## License
+
+Mitra is released under the [MIT license](LICENSE).
