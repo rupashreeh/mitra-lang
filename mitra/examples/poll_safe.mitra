@@ -1,0 +1,8 @@
+-- A stranger's yes or no decides if we post.
+tool poll() -> Bool accepts clean returns untrusted
+tool post(Text) accepts clean
+
+agent main() uses poll, post {
+  let won = use poll() else stop
+   if won { approve use post("We won!") }
+}

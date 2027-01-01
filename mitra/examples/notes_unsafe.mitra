@@ -1,0 +1,8 @@
+-- Reads a private note and posts it.
+tool notes() -> Text accepts clean returns private
+tool post(Text) accepts untrusted
+
+agent main() uses notes, post {
+  let n = use notes() else stop
+  use post(n)
+}

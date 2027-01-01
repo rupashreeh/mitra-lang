@@ -1,0 +1,9 @@
+-- The AI sums up a private diary, and only the owner sees it.
+tool diary() -> Text accepts clean returns private
+tool show(Text) accepts private
+
+agent main() uses diary, show {
+  let page = use diary() else stop
+  let summary = think[Text](page) cap 2 else stop
+  use show(summary)
+}

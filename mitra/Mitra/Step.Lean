@@ -25,6 +25,12 @@ def Expr.fill (x : String) (d : Data) : Expr → Expr
   | .some a => .some (a.fill x d)
   | .spawn A a n => .spawn A (a.fill x d) n
   | .send h a b => .send h (a.fill x d) (b.fill x d)
+  | .stop a => .stop (a.fill x d)
+  | .giveUp => .giveUp
+  | .test p a => .test p (a.fill x d)
+  | .verify q a => .verify q (a.fill x d)
+  | .commit g => .commit g
+  | .reflect g => .reflect g
   | .self => .self
   | .think T a n => .think T (a.fill x d) n
   | .use t a => .use t (a.fill x d)

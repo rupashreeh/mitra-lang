@@ -1,0 +1,18 @@
+-- Two helpers greet two people at the same time.
+tool post(Text)
+
+agent helper() uses post {
+  on greet(name: Text) {
+    let text = think[Text](name) cap 2 else stop
+    approve use post(text)
+  }
+}
+
+agent main() {
+  let a = spawn helper() budget 3 else stop
+  let b = spawn helper() budget 3 else stop
+  send greet("Rupa") to a
+  send greet("Abhay") to b
+
+  on failed(h: helper) { }
+}

@@ -1,0 +1,20 @@
+-- The first helper has too small a budget, so it gives up. main is told, and starts another one.
+tool post(Text)
+
+agent helper() uses post {
+  on greet(name: Text) {
+    let text = think[Text](name) cap 2 else stop
+    approve use post(text)
+  }
+}
+
+agent main() {
+  let h = spawn helper() budget 1 else stop
+  send greet("Rupa") to h
+
+  on failed(h: helper) {
+    stop h
+    let h2 = spawn helper() budget 4 else stop
+    send greet("Rupa") to h2
+  }
+}

@@ -15,8 +15,24 @@ inductive Ask where
   | approve (t : String) (input : Data)
   | spawn (A : String) (input : Data) (budget : Nat)
   | send (h : String) (message target : Data)
+  | stop (target : Data)
+  | giveUp
+  | test (p : String) (input : Data)
+  | verify (q : String) (input : Data)
+  | commit (g : String)
+  | reflect (g : String)
   | self
+  | offPlan (goal : Goal) (s : Action) (input : Data)   -- ask the owner: may I do `s`? It isn't in my plan
 deriving Repr
+
+-- Which step of a plan is this, and with what? `none` if it stays inside the agent.
+def Ask.action : Ask → Option (Action × Data)
+  | .think _ d _ => some (.think, d)
+  | .use t d => some (.use t, d)
+  | .approve t d => some (.approve t, d)
+  | .spawn A d _ => some (.spawn A, d)
+  | .send h m _ => some (.send h, m)
+  | _ => none
 
 -- One move of one agent.
 inductive Move where
@@ -47,6 +63,12 @@ def Expr.move : Expr → Move
   | .approve t (.data d) => (Ask.approve t d).move
   | .spawn A (.data d) n => (Ask.spawn A d n).move
   | .send h (.data m) (.data a) => (Ask.send h m a).move
+  | .stop (.data a) => (Ask.stop a).move
+  | .giveUp => Ask.giveUp.move
+  | .test p (.data d) => (Ask.test p d).move
+  | .verify q (.data d) => (Ask.verify q d).move
+  | .commit g => (Ask.commit g).move
+  | .reflect g => (Ask.reflect g).move
   | .self => Ask.self.move
   | _ => .stuck
 

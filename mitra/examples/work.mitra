@@ -1,0 +1,29 @@
+-- helper shares the news by its plan. main signs the work off only if nothing unusual happened.
+tool read() -> Text returns clean
+tool post(Text)
+tool signOff(verified followed)
+
+goal share = "Share today's news" {
+  use read, think, approve use post
+}
+review followed of share() = exceptions is 0
+
+agent helper(boss: main) uses read, post {
+  commit share
+  let news = use read() else stop
+  let short = think[Text](news) cap 2 else stop
+  approve use post(short)
+  let work = reflect share else stop
+  send done(work) to boss
+}
+
+agent main() uses signOff {
+  let h = spawn helper(self) budget 5 else stop
+
+  on done(work: checked share) {
+    let sure = verify followed(work) else stop
+    use signOff(sure)
+  }
+
+  on failed(h: helper) { }
+}

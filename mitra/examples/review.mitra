@@ -1,0 +1,24 @@
+-- reader finds the amount, and main compares it with its own record before paying.
+tool record() -> Number returns clean
+tool pay(verified agreed)
+
+check quoted(amount: Number) = amount > 0
+review agreed of quoted(mine: Number) = mine is amount
+
+agent reader(boss: main) {
+  let amount = think[Number]("How much is due?") cap 2 else stop
+  let good = check quoted(amount) else stop
+  send answer(good) to boss
+}
+
+agent main() uses record, pay {
+  let r = spawn reader(self) budget 5 else stop
+
+  on answer(theirs: checked quoted) {
+    let mine = use record() else stop
+    let sure = verify agreed(theirs, mine) else stop
+    approve use pay(sure)
+  }
+
+  on failed(r: reader) { }
+}

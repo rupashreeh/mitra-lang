@@ -1,0 +1,11 @@
+
+-- The AI suggests a price. It's posted only if it passes the check.
+tool post(checked fair)
+
+check fair(price: Number) = price > 0 and price < 100
+
+agent main() uses post {
+  let price = think[Number]("What should a cup of tea cost?") cap 2 else stop
+  let good = check fair(price) else stop
+  approve use post(good)
+}

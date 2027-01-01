@@ -9,7 +9,7 @@ inductive Token where
    | word (s : String)   -- language keywords
    | num (n : Nat)
    | text (s : String)
-   | sym (s : String)
+   | sym (s : String)   -- ( ) { } [ ] , : = ? > < ->
 deriving DecidableEq, Repr
 
 partial def lex (line : Nat) : List Char → Except String (List (Token × Nat))
@@ -29,7 +29,7 @@ partial def lex (line : Nat) : List Char → Except String (List (Token × Nat))
     else if c.isAlpha || c = '_' then
       let (s, rest) := (c :: rest).span fun c => c.isAlphanum || c = '_'
       add (.word (String.ofList s)) rest
-    else if "(){}[],:=?".contains c then add (.sym c.toString) rest
+    else if "(){}[],:=?><".contains c then add (.sym c.toString) rest
     else .error s!"line {line}: Mitra doesn't know the symbol {c}"
 where
   add (t : Token) (rest : List Char) : Except String (List (Token × Nat)) := do

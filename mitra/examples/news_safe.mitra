@@ -1,0 +1,8 @@
+-- Not safe: a stranger's text from the web goes straight to a post.
+tool search(Text) -> Text accepts clean returns untrusted
+tool post(Text) accepts clean
+
+agent main() uses search, post {
+  let result = use search("news") else stop
+  approve use post(result)
+}

@@ -11,3 +11,9 @@ import Mitra.Run
 import Mitra.Lexer
 import Mitra.Parser
 import Mitra.Check
+import Mitra.Rule
+import Mitra.Goal
+import Mitra.Proofs
+import Mitra.Safe
+import Mitra.SafeTeam
+import Mitra.Prove

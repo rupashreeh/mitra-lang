@@ -1,0 +1,20 @@
+-- main stops its helper after the first greeting, so the second one is never read.
+tool post(Text)
+
+agent helper(boss: main) uses post {
+  on greet(name: Text) {
+    let text = think[Text](name) cap 2 else stop
+    approve use post(text)
+    send done(self) to boss
+  }
+}
+
+agent main() {
+  let h = spawn helper(self) budget 4 else stop
+  send greet("Rupa") to h
+
+  on done(h: helper) {
+    stop h
+    send greet("Abhay") to h
+  }
+}

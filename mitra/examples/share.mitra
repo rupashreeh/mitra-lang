@@ -1,0 +1,16 @@
+-- The agent promises to follow a plan. One of its steps isn't in it.
+tool read() -> Text returns clean
+tool delete(Text)
+tool post(Text)
+
+goal share = "Share today's news" {
+  use read, think, approve use post
+}
+
+agent main() uses read, delete, post {
+  commit share
+  let news = use read() else stop
+  let short = think[Text](news) cap 2 else stop
+  use delete(news)
+  approve use post(short)
+}
