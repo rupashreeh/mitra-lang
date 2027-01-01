@@ -4,7 +4,7 @@
 >
 > Rupashree Rangaiyengar
 
-Where Mitra's ideas come from, as honestly as I can say. I direct the design, write the formal language design parts and verify the lean code. Claude, an AI model, wrote the proofs and code and helped with the rules when I got stuck. Claude can't fully trace where its ideas come from. It learned from a very large amount of text and can't list it, so sources may be missing. If you recognise an idea that isn't credited, please add it.
+Where Mitra's ideas come from, as honestly as I can say. I direct the design, write the formal language design parts and verify the lean code. All my knowledge has come from graduate courses in programming languages that I have been taking from the last 6 years. Claude, an AI model, wrote the proofs and code and helped with the rules when I got stuck. Claude can't fully trace where its ideas come from. It learned from a very large amount of text and can't list it, so sources may be missing. If you recognise an idea that isn't credited, please add it.
 
 ## Ideas that came from me
 
