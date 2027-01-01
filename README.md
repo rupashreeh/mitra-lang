@@ -99,14 +99,15 @@ An agent works through its steps, and then waits for messages. `on h(...)` says 
 
 | Program | What it shows |
 |---|---|
-| [letter.mitra](examples/letter.mitra) | labels, a check and the owner's approval stop a trick in a letter |
-| [news.mitra](examples/news.mitra) | a program that isn't safe, so Mitra refuses it |
-| [price.mitra](examples/price.mitra) | an answer from the AI has to pass a check |
-| [review.mitra](examples/review.mitra) | a second agent verifies the first one's answer |
-| [share.mitra](examples/share.mitra) | an agent commits to the plan of a goal |
-| [work.mitra](examples/work.mitra) | a supervisor reviews the work on a goal |
-| [stop.mitra](examples/stop.mitra) | a supervisor stops its helper |
-| [retry.mitra](examples/retry.mitra) | a helper gives up, and its supervisor starts another |
+| [letter.mitra](mitra/examples/letter.mitra) | labels, a check and the owner's approval stop a trick in a letter |
+| [news_unsafe.mitra](mitra/examples/news_unsafe.mitra) | a program that isn't safe, so Mitra refuses it |
+| [news_safe.mitra](mitra/examples/news_safe.mitra) | a news program that Mitra accepts |
+| [price.mitra](mitra/examples/price.mitra) | an answer from the AI has to pass a check |
+| [review.mitra](mitra/examples/review.mitra) | a second agent verifies the first one's answer |
+| [share.mitra](mitra/examples/share.mitra) | an agent commits to the plan of a goal |
+| [work.mitra](mitra/examples/work.mitra) | a supervisor reviews the work on a goal |
+| [stop.mitra](mitra/examples/stop.mitra) | a supervisor stops its helper |
+| [retry.mitra](mitra/examples/retry.mitra) | a helper gives up, and its supervisor starts another |
 
 ## Getting started
 
@@ -124,11 +125,11 @@ curl https://elan.lean-lang.org/elan-init.sh -sSf | sh
 
 ```
 git clone https://github.com/rupashreeh/mitra-lang.git
-cd mitra-lang
+cd mitra-lang/mitra
 lake build
 ```
 
-3. Turn on the `mitra` command, from inside the `mitra-lang` folder. On Linux, use `~/.bashrc` instead of `~/.zshrc`. Then open a new terminal and go back to the folder.
+3. Turn on the `mitra` command, from inside the `mitra-lang/mitra` folder. On Linux, use `~/.bashrc` instead of `~/.zshrc`. Then open a new terminal and go back to the folder.
 
 ```
 echo "export PATH=\"$PWD/.lake/build/bin:\$PATH\"" >> ~/.zshrc
@@ -140,7 +141,7 @@ echo "export PATH=\"$PWD/.lake/build/bin:\$PATH\"" >> ~/.zshrc
 mitra
 ```
 
-For now, run `mitra` from inside the `mitra-lang` folder. To uninstall Mitra, delete the folder and the line that step 3 added.
+For now, run `mitra` from inside the `mitra-lang/mitra` folder. To uninstall Mitra, delete the folder and the line that step 3 added.
 
 ### The commands
 
@@ -152,7 +153,7 @@ For now, run `mitra` from inside the `mitra-lang` folder. To uninstall Mitra, de
 
 ### Write your first program
 
-1. Write it. This is [examples/remind.mitra](examples/remind.mitra):
+1. Write it. This is [examples/remind.mitra](mitra/examples/remind.mitra):
 
 ```
 -- Writes a one-line reminder from your private notes, and asks you before it is saved.
@@ -196,7 +197,7 @@ If your AI needs a key, the file holds only the name of a variable, and you set 
 
 ### Let the AI write the plan
 
-You can say what you want done, and let the AI write the steps. You still decide which tools it may use. This is [examples/tidy.mitra](examples/tidy.mitra):
+You can say what you want done, and let the AI write the steps. You still decide which tools it may use. This is [examples/tidy.mitra](mitra/examples/tidy.mitra):
 
 ```
 -- The AI writes the steps. The programmer says what it may use.
@@ -248,7 +249,7 @@ Open `tools.config`, remove the `--` in front of the lines of the tool you want,
 
 `readFile`, `readPublicFile`, `writeFile` and `fetchPage` need no setup.
 
-To try your calendar, run [examples/agenda.mitra](examples/agenda.mitra). It shows your events, and asks before it emails them. Type `no`, unless you have put your own address in the program and set up email.
+To try your calendar, run [examples/agenda.mitra](mitra/examples/agenda.mitra). It shows your events, and asks before it emails them. Type `no`, unless you have put your own address in the program and set up email.
 
 ```
 mitra run examples/agenda.mitra

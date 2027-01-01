@@ -1,0 +1,8 @@
+-- Writes a one-line reminder from your private notes, and asks you before it is saved.
+agent main() uses readFile, writeFile {
+  let notes = use readFile("examples/notes.txt") else stop
+  let text = think[Text]("Write a one-line reminder. Reply with the reminder only.", notes) cap 1000 else stop
+  approve use writeFile("examples/reminder.txt", text)
+}
+
+model accepts untrusted private
