@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="./mitra.png" alt="Mitra owl logo" width="180">
+</p>
 # Mitra
 
 Mitra is a programming language for AI agents. It was built with the idea that AI agents' entire lifecycle needs to be managed, from spawning to stopping, and on their remarkable similarity to actors. I am building Mitra because AI agents have routinely started reading our email, moving our money, building our tax forms, editing our photos and hearing about our health. We should not have to simply hope they behave. I want people to share something as personal as their medical information with confidence, knowing that no one but them can make their agent do something they did not intend. So Mitra makes safety part of the language itself, with promises that are mathematically proved and plans that any person can read before they run. Mitra means "friend" in Sanskrit, and that is what I want it to be: a language of agents, for agents and by a human.
