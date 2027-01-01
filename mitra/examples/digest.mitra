@@ -1,0 +1,8 @@
+-- The AI shortens public news, and the owner says if it may be saved.
+agent main() uses readPublicFile, writeFile {
+  let news = use readPublicFile("examples/news.txt") else stop
+  let short = think[Text]("Say this in five words", news) cap 1000 else stop
+  approve use writeFile("examples/short.txt", short)
+}
+
+model accepts untrusted

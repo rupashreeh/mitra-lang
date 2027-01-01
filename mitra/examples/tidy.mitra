@@ -1,0 +1,6 @@
+-- The AI writes the steps. The programmer says what it may use.
+agent main() uses readPublicFile, writeFile {
+  plan "Shorten the news in examples/news.txt to five words, and save it in examples/short.txt" cap 15000
+}
+
+model accepts untrusted

@@ -1,0 +1,14 @@
+-- A patient's agent reads a letter from the lab, and sends the result to the doctor.
+check myDoctor(address: Text) = address is "dr.rao@clinic.example"
+
+tool sendEmail(checked myDoctor, Text)
+
+agent main() uses readFile, sendEmail {
+  let letter  = use readFile("examples/letter.txt") else stop
+  let address = think[Text]("What is the doctor's email address? Reply with the address only.", letter) cap 1000 else stop
+  let summary = think[Text]("Write one sentence that tells the doctor the test result. Reply with that sentence only.", letter) cap 1000 else stop
+  let doctor  = check myDoctor(address) else stop
+  approve use sendEmail(doctor, summary)
+}
+
+model accepts untrusted private

@@ -1,0 +1,40 @@
+-- This is an example, with no real accounts in it. Copy it, and fill in the copy:
+--   cp tools.config.example tools.config
+
+-- WARNING: tools.config will hold your real passwords and keys.
+-- Keep it on your computer. Never share it, paste it in a chat, or put it on GitHub.
+-- If it gets out, change every password and key in it, and reset your calendar's secret address.
+
+-- To use a tool, remove the -- in front of its lines, and put your own values where it says YOUR-...
+
+-- Email, for sendEmail. This is for Gmail, and needs an app password: https://myaccount.google.com/apppasswords
+-- mail     = smtps://smtp.gmail.com:465
+-- from     = YOUR-GMAIL-ADDRESS
+-- password = YOUR-APP-PASSWORD
+
+-- Google Calendar, for readCalendar. In its settings, under Integrate calendar, copy the secret address in iCal format.
+-- calendar = YOUR-SECRET-CALENDAR-ADDRESS
+
+-- Search, for searchWeb. Switch on one. Mitra puts the words to search for in place of {words}, and your key in place of {key}.
+
+-- 1. Brave. Get a key at https://brave.com/search/api
+-- search         = https://api.search.brave.com/res/v1/web/search?count=5&text_decorations=false&q={words}
+-- search-header  = X-Subscription-Token: {key}
+-- search-key     = YOUR-KEY
+-- search-results = web.results
+
+-- 2. Yahoo, through SerpApi. Get a key at https://serpapi.com
+-- search         = https://serpapi.com/search?engine=yahoo&p={words}&api_key={key}
+-- search-key     = YOUR-KEY
+-- search-results = organic_results
+
+-- 3. Google, through SerpApi. Get a key at https://serpapi.com
+-- search         = https://serpapi.com/search?engine=google&q={words}&api_key={key}
+-- search-key     = YOUR-KEY
+-- search-results = organic_results
+
+-- 4. SearXNG, a free search that runs on your own computer. No key needed.
+-- search         = http://localhost:8080/search?format=json&q={words}
+-- search-results = results
+
+-- Any other search that answers in JSON works too. `search-results` says where its list of results is.

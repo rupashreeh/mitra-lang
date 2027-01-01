@@ -1,6 +1,11 @@
 name = "mitra"
 version = "0.1.0"
-defaultTargets = ["Mitra"]
+license = "MIT"
+defaultTargets = ["Mitra", "mitra"]
 
 [[lean_lib]]
 name = "Mitra"
+
+[[lean_exe]]
+name = "mitra"
+root = "Main"

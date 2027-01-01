@@ -11,11 +11,11 @@ deriving Repr, DecidableEq
 
 namespace Label
 
+-- The only four labels there are.
 def clean : Label := { untrusted := false, secret := false }
-def untrustedonly : Label := { untrusted := false, secret := false }
-def secretonly : Label := { untrusted := false, secret := false }
+def untrustedOnly : Label := { untrusted := true, secret := false }
+def secretOnly : Label := { untrusted := false, secret := true }
 def both : Label := { untrusted := true, secret := true }
-
 
 def join (a b : Label) : Label :=
 {

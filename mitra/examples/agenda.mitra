@@ -1,0 +1,5 @@
+-- Sends you what is in your calendar. No AI is used.
+agent main() uses readCalendar, sendEmail {
+  let events = use readCalendar() else stop
+  approve use sendEmail("rrangaiyengar@gmail.com", events)
+}

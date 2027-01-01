@@ -1,0 +1,7 @@
+-- The AI writes a greeting, and the owner says if it may be posted.
+tool post(Text)
+
+agent main() uses post {
+  let text = think[Text]("Write one short greeting for this person", "Rupa") cap 1000 else stop
+  approve use post(text)
+}
